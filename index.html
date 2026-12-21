@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>تحدي اليوم | خمّن من خمسة تلميحات</title>
-<meta name="description" content="لغز عربي جديد كل يوم. خمّن من خمسة تلميحات ونافس أصحابك وبلدك.">
+<meta name="description" content="ألغاز عربية بلا حدود. خمّن من خمسة تلميحات ونافس أصحابك وبلدك.">
 <meta property="og:title" content="تحدي اليوم">
 <meta property="og:description" content="تقدر تحلها من أول تلميح؟">
 <meta name="theme-color" content="#10283b">
@@ -50,7 +50,7 @@ a{color:var(--gold)}textarea{width:100%;min-height:90px;margin-bottom:8px}
 <div id="stats">جاري التحميل...</div>
 
 <section id="play" class="on">
-<div class="row"><select id="cat" aria-label="القسم"><option>عام</option><option>إسلامي</option><option>جغرافيا</option><option>رياضة</option></select><input type="date" id="day" aria-label="أرشيف الأيام"></div>
+<div class="row"><select id="cat" aria-label="القسم"><option>عام</option><option>إسلامي</option><option>جغرافيا</option><option>رياضة</option></select></div>
 <div id="clues"></div>
 <div class="row" id="form" hidden><input id="guess" placeholder="اكتب تخمينك" autocomplete="off"><button id="send">خمّن</button></div>
 <div id="result"></div>
@@ -67,7 +67,7 @@ a{color:var(--gold)}textarea{width:100%;min-height:90px;margin-bottom:8px}
 <section id="more">
 <div class="row"><input id="name" placeholder="اسمك" maxlength="20"><select id="country" aria-label="بلدك"></select></div>
 <button id="save">حفظ</button>
-<h3>طريقة اللعب</h3><p>كل تخمين خاطئ يفتح تلميحاً جديداً. عندك خمس محاولات. حل لغز اليوم كل يوم حتى تبقى سلسلتك.</p>
+<h3>طريقة اللعب</h3><p>كل تخمين خاطئ يفتح تلميحاً جديداً. عندك خمس محاولات. الأسئلة مستمرة بلا حد. حل سؤالاً واحداً على الأقل كل يوم حتى تبقى سلسلتك.</p>
 <div id="links"></div>
 <h3>اقترح لغزاً أو ميزة</h3><textarea id="sug" maxlength="500"></textarea><button id="sugbtn">إرسال</button>
 </section>
@@ -95,15 +95,30 @@ async function stats(){
   $('stats').innerHTML=`<div><b>${p.last_win>=y?p.streak:0} 🔥</b>السلسلة</div><div><b>${p.points}</b>النقاط</div><div><b>${p.best_streak}${p.best_streak>=30?' 🏆':p.best_streak>=7?' ⭐':''}</b>أفضل سلسلة</div>`;
   $('name').value=p.name;$('country').value=p.country||'';
 }
-async function load(){puzzle=await run(db.rpc('get_puzzle',{p_day:$('day').value||today(),p_cat:$('cat').value}));draw()}
+let busy=false;
+async function load(){
+  if(busy)return;busy=true;
+  const cat=$('cat').value;
+  $('form').hidden=true;$('result').innerHTML='';$('clues').innerHTML='<p>جاري تجهيز السؤال...</p>';
+  try{
+    puzzle=await run(db.rpc('next_puzzle',{p_cat:cat}));
+    if(!puzzle){
+      const {error}=await db.functions.invoke('generate',{body:{cat}});
+      if(error)console.error(error);
+      puzzle=await run(db.rpc('next_puzzle',{p_cat:cat}));
+    }
+    draw();
+  }finally{busy=false;$('cat').value=cat}
+}
 function draw(fresh){
   const z=puzzle,done=z&&(z.solved||z.attempts>=5);
   $('form').hidden=!z||done;$('result').innerHTML='';
-  if(!z){$('clues').innerHTML='<p>لا يوجد لغز لهذا اليوم. اختر يوماً أو قسماً آخر.</p>';return}
+  if(!z){$('clues').innerHTML='<p>تعذر تجهيز أسئلة الآن. انتظر دقيقة ثم اختر القسم من جديد أو حدّث الصفحة.</p>';return}
   $('clues').innerHTML=[0,1,2,3,4].map(i=>z.clues[i]?`<div class="clue open ${fresh&&i===z.clues.length-1?'new':''}">${esc(z.clues[i])}</div>`:`<div class="clue">🔒 التلميح ${i+1}</div>`).join('');
   if(!done)return;
-  $('result').innerHTML=`<h3>${z.solved?'أحسنت! حللتها':'انتهت المحاولات'}</h3><p>الجواب: <b>${esc(z.answer)}</b></p><button id="share">شارك نتيجتك</button><p id="next"></p>`;
-  $('share').onclick=()=>copy(`🧩 تحدي اليوم ${z.day} (${z.category})\n${z.solved?'🟥'.repeat(z.attempts-1)+'🟩':'🟥'.repeat(5)}\nتقدر تغلبني؟\n${location.origin+location.pathname}`);
+  $('result').innerHTML=`<h3>${z.solved?'أحسنت! حللتها':'انتهت المحاولات'}</h3><p>الجواب: <b>${esc(z.answer)}</b></p><button id="share">شارك نتيجتك</button><p><button id="next">السؤال التالي</button></p>`;
+  $('next').onclick=()=>load();
+  $('share').onclick=()=>copy(`🧩 تحدي ${z.category} رقم ${z.id}\n${z.solved?'🟥'.repeat(z.attempts-1)+'🟩':'🟥'.repeat(5)}\nتقدر تغلبني؟\n${location.origin+location.pathname}`);
 }
 function party(){for(let i=0;i<60;i++){const b=document.createElement('i');b.className='bit';b.style.cssText=`left:${Math.random()*100}vw;background:${['#eab54a','#35b07a','#f7efda','#d9566a'][i%4]};animation-delay:${Math.random()}s`;document.body.append(b);setTimeout(()=>b.remove(),3600)}}
 async function ranks(){
@@ -141,7 +156,7 @@ $('send').onclick=async()=>{
   }finally{$('send').disabled=false}
 };
 $('guess').onkeydown=e=>{if(e.key==='Enter')$('send').click()};
-$('cat').onchange=$('day').onchange=()=>load();
+$('cat').onchange=()=>load();
 $('gmake').onclick=async()=>{const n=$('gname').value.trim();if(n.length<2)return toast('اكتب اسماً من حرفين على الأقل');join(await run(db.rpc('create_group',{p_name:n})))};
 $('gjoin').onclick=()=>join($('gcode').value.trim().toLowerCase());
 $('save').onclick=async()=>{
@@ -150,19 +165,12 @@ $('save').onclick=async()=>{
   await stats();toast('تم الحفظ');
 };
 $('sugbtn').onclick=async()=>{const t=$('sug').value.trim();if(!t)return;await run(db.from('suggestions').insert({body:t}));$('sug').value='';toast('وصل اقتراحك، شكراً')};
-setInterval(()=>{
-  const n=$('next');if(!n)return;
-  const [h,m,s]=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Damascus'}).split(':').map(Number);
-  const l=86400-(h*3600+m*60+s);
-  n.textContent=`اللغز القادم بعد ${Math.floor(l/3600)} ساعة و ${Math.floor(l%3600/60)} دقيقة`;
-},1000);
 (async()=>{
   try{
     db=supabase.createClient('https://vtshfhpjkuhnqiozghkl.supabase.co','sb_publishable_WEYSD7yHIkLtTOTvzXA5yQ_6up4jQ_9');
     let {data:{session}}=await db.auth.getSession();
     if(!session)session=(await run(db.auth.signInAnonymously())).session;
     me=session.user.id;
-    $('day').value=$('day').max=today();
     await stats();await load();
     $('links').innerHTML=(await run(db.from('links').select().order('sort'))).filter(l=>/^https?:\/\//.test(l.url)).map(l=>`<p><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.title)}</a></p>`).join('');
     await join(new URLSearchParams(location.search).get('g'));
