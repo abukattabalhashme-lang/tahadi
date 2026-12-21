@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مكتبة الأناشيد</title>
+<style>
+  :root{--bg:#0f1a17;--card:#17262151;--card2:#1b2d28;--accent:#2ecc9a;--text:#eaf5f1;--muted:#8fb0a5;--border:#27413a}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text)}
+  header{padding:28px 16px 18px;text-align:center;background:linear-gradient(180deg,#14352c,var(--bg))}
+  header h1{margin:0 0 6px;font-size:1.8rem}
+  header p{margin:0;color:var(--muted);font-size:.95rem}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 14px 40px}
+  .bar{display:flex;gap:8px;margin:16px 0 10px}
+  .bar input{flex:1;padding:12px 14px;border-radius:10px;border:1px solid var(--border);background:var(--card2);color:var(--text);font-size:1rem;min-width:0}
+  .bar button,.btn{padding:12px 18px;border:0;border-radius:10px;background:var(--accent);color:#06251c;font-weight:700;font-size:1rem;cursor:pointer;text-decoration:none;display:inline-block}
+  .tabs{display:flex;gap:8px;margin-bottom:16px}
+  .tab{flex:1;padding:10px;text-align:center;border-radius:10px;background:var(--card2);border:1px solid var(--border);cursor:pointer;color:var(--muted);font-weight:600}
+  .tab.active{background:var(--accent);color:#06251c;border-color:var(--accent)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+  .item{background:var(--card2);border:1px solid var(--border);border-radius:12px;overflow:hidden;cursor:pointer;transition:transform .15s}
+  .item:hover{transform:translateY(-3px)}
+  .item img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#0c1512;display:block}
+  .item .t{padding:10px 12px 4px;font-weight:600;font-size:.95rem;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .item .c{padding:0 12px 12px;color:var(--muted);font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .status{text-align:center;color:var(--muted);padding:30px 0}
+  .more{text-align:center;margin-top:22px}
+  .modal{position:fixed;inset:0;background:#000b;display:none;align-items:flex-end;justify-content:center;z-index:10}
+  .modal.open{display:flex}
+  .sheet{background:var(--bg);border:1px solid var(--border);width:100%;max-width:760px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px}
+  .sheet h2{margin:4px 0 6px;font-size:1.15rem}
+  .sheet .by{color:var(--muted);font-size:.9rem;margin-bottom:12px}
+  .close{float:left;background:var(--card2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:6px 12px;cursor:pointer}
+  iframe{width:100%;border:0;border-radius:10px;background:#000}
+  .file{display:flex;gap:8px;align-items:center;justify-content:space-between;background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:8px 10px;margin-top:8px}
+  .file span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr;text-align:left;flex:1;font-size:.85rem}
+  .file a{padding:7px 12px;font-size:.85rem}
+  footer{text-align:center;color:var(--muted);font-size:.8rem;padding:20px 12px}
+  footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎧 مكتبة الأناشيد والفيديوهات</h1>
+  <p>استماع ومشاهدة وتنزيل من أرشيف الإنترنت (Internet Archive)</p>
+</header>
+
+<div class="wrap">
+  <form class="bar" id="form">
+    <input id="q" value="أناشيد" placeholder="ابحث عن نشيد أو منشد أو فيديو…" autocomplete="off">
+    <button type="submit">بحث</button>
+  </form>
+  <div class="tabs">
+    <div class="tab active" data-type="audio">🎵 صوتيات</div>
+    <div class="tab" data-type="movies">🎬 فيديوهات</div>
+  </div>
+  <div id="grid" class="grid"></div>
+  <div id="status" class="status"></div>
+  <div class="more"><button class="btn" id="more" style="display:none">تحميل المزيد</button></div>
+</div>
+
+<div class="modal" id="modal">
+  <div class="sheet">
+    <button class="close" id="close">إغلاق ✕</button>
+    <h2 id="mt"></h2>
+    <div class="by" id="mc"></div>
+    <iframe id="player" height="200" allowfullscreen></iframe>
+    <h3 style="margin:16px 0 4px;font-size:1rem">الملفات المتاحة للتنزيل</h3>
+    <div id="files" class="status" style="padding:10px 0">جارٍ التحميل…</div>
+  </div>
+</div>
+
+<footer>المحتوى مستضاف على <a href="https://archive.org" target="_blank" rel="noopener">archive.org</a> — يُرجى احترام حقوق أصحاب المحتوى.</footer>
+
+<script>
+const ROWS = 24;
+let type = "audio", page = 1, query = "أناشيد", loading = false;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const first = v => Array.isArray(v) ? v[0] : v;
+
+async function search(reset) {
+  if (loading) return;
+  loading = true;
+  if (reset) { page = 1; $("grid").innerHTML = ""; }
+  $("status").textContent = "جارٍ البحث…";
+  $("more").style.display = "none";
+  const q = `(${query}) AND mediatype:${type}`;
+  const url = "https://archive.org/advancedsearch.php?q=" + encodeURIComponent(q)
+    + "&fl[]=identifier&fl[]=title&fl[]=creator&sort[]=downloads+desc&output=json"
+    + `&rows=${ROWS}&page=${page}`;
+  try {
+    const r = await fetch(url);
+    const data = await r.json();
+    const docs = data.response.docs || [];
+    docs.forEach(d => {
+      const el = document.createElement("div");
+      el.className = "item";
+      el.innerHTML = `<img loading="lazy" src="https://archive.org/services/img/${encodeURIComponent(d.identifier)}" alt="">
+        <div class="t">${esc(first(d.title) || d.identifier)}</div>
+        <div class="c">${esc(first(d.creator) || "")}</div>`;
+      el.onclick = () => openItem(d);
+      $("grid").appendChild(el);
+    });
+    const total = data.response.numFound;
+    if (!$("grid").children.length) $("status").textContent = "لا توجد نتائج.";
+    else $("status").textContent = "";
+    if (page * ROWS < total) $("more").style.display = "inline-block";
+  } catch (e) {
+    $("status").textContent = "تعذّر الاتصال. تحقق من الإنترنت وحاول مجددًا.";
+  }
+  loading = false;
+}
+
+async function openItem(d) {
+  const id = d.identifier;
+  $("mt").textContent = first(d.title) || id;
+  $("mc").textContent = first(d.creator) || "";
+  $("player").height = type === "movies" ? 320 : 200;
+  $("player").src = `https://archive.org/embed/${encodeURIComponent(id)}`;
+  $("files").className = "status";
+  $("files").textContent = "جارٍ التحميل…";
+  $("modal").classList.add("open");
+  try {
+    const m = await (await fetch(`https://archive.org/metadata/${encodeURIComponent(id)}`)).json();
+    const ok = /\.(mp3|ogg|m4a|flac|wav|mp4|mkv|webm|ogv|avi)$/i;
+    const files = (m.files || []).filter(f => f.source !== "metadata" && ok.test(f.name));
+    if (!files.length) { $("files").textContent = "لا توجد ملفات مباشرة. افتح الصفحة على archive.org."; return; }
+    $("files").className = "";
+    $("files").innerHTML = files.map(f => {
+      const link = `https://archive.org/download/${encodeURIComponent(id)}/${f.name.split("/").map(encodeURIComponent).join("/")}`;
+      const mb = f.size ? (f.size / 1048576).toFixed(1) + " MB" : "";
+      return `<div class="file"><span title="${esc(f.name)}">${esc(f.name)}</span><small style="color:var(--muted)">${mb}</small>
+        <a class="btn" href="${link}" target="_blank" rel="noopener" download>تنزيل</a></div>`;
+    }).join("") + `<div style="margin-top:12px"><a class="btn" style="background:var(--card2);color:var(--text)" target="_blank" rel="noopener" href="https://archive.org/details/${encodeURIComponent(id)}">فتح على archive.org</a></div>`;
+  } catch (e) {
+    $("files").textContent = "تعذّر جلب الملفات.";
+  }
+}
+
+function closeModal() { $("modal").classList.remove("open"); $("player").src = "about:blank"; }
+$("close").onclick = closeModal;
+$("modal").onclick = e => { if (e.target.id === "modal") closeModal(); };
+$("form").onsubmit = e => { e.preventDefault(); query = $("q").value.trim() || "أناشيد"; search(true); };
+$("more").onclick = () => { page++; search(false); };
+document.querySelectorAll(".tab").forEach(t => t.onclick = () => {
+  document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
+  t.classList.add("active"); type = t.dataset.type; search(true);
+});
+search(true);
+</script>
+</body>
+</html>
