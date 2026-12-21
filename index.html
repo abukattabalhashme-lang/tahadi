@@ -2,153 +2,192 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مكتبة الأناشيد</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تحدي اليوم | خمّن من خمسة تلميحات</title>
+<meta name="description" content="لغز عربي جديد كل يوم. خمّن من خمسة تلميحات ونافس أصحابك وبلدك.">
+<meta property="og:title" content="تحدي اليوم">
+<meta property="og:description" content="تقدر تحلها من أول تلميح؟">
+<meta name="theme-color" content="#10283b">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧩</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#0f1a17;--card:#17262151;--card2:#1b2d28;--accent:#2ecc9a;--text:#eaf5f1;--muted:#8fb0a5;--border:#27413a}
-  *{box-sizing:border-box}
-  body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text)}
-  header{padding:28px 16px 18px;text-align:center;background:linear-gradient(180deg,#14352c,var(--bg))}
-  header h1{margin:0 0 6px;font-size:1.8rem}
-  header p{margin:0;color:var(--muted);font-size:.95rem}
-  .wrap{max-width:1100px;margin:0 auto;padding:0 14px 40px}
-  .bar{display:flex;gap:8px;margin:16px 0 10px}
-  .bar input{flex:1;padding:12px 14px;border-radius:10px;border:1px solid var(--border);background:var(--card2);color:var(--text);font-size:1rem;min-width:0}
-  .bar button,.btn{padding:12px 18px;border:0;border-radius:10px;background:var(--accent);color:#06251c;font-weight:700;font-size:1rem;cursor:pointer;text-decoration:none;display:inline-block}
-  .tabs{display:flex;gap:8px;margin-bottom:16px}
-  .tab{flex:1;padding:10px;text-align:center;border-radius:10px;background:var(--card2);border:1px solid var(--border);cursor:pointer;color:var(--muted);font-weight:600}
-  .tab.active{background:var(--accent);color:#06251c;border-color:var(--accent)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
-  .item{background:var(--card2);border:1px solid var(--border);border-radius:12px;overflow:hidden;cursor:pointer;transition:transform .15s}
-  .item:hover{transform:translateY(-3px)}
-  .item img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#0c1512;display:block}
-  .item .t{padding:10px 12px 4px;font-weight:600;font-size:.95rem;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .item .c{padding:0 12px 12px;color:var(--muted);font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .status{text-align:center;color:var(--muted);padding:30px 0}
-  .more{text-align:center;margin-top:22px}
-  .modal{position:fixed;inset:0;background:#000b;display:none;align-items:flex-end;justify-content:center;z-index:10}
-  .modal.open{display:flex}
-  .sheet{background:var(--bg);border:1px solid var(--border);width:100%;max-width:760px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px}
-  .sheet h2{margin:4px 0 6px;font-size:1.15rem}
-  .sheet .by{color:var(--muted);font-size:.9rem;margin-bottom:12px}
-  .close{float:left;background:var(--card2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:6px 12px;cursor:pointer}
-  iframe{width:100%;border:0;border-radius:10px;background:#000}
-  .file{display:flex;gap:8px;align-items:center;justify-content:space-between;background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:8px 10px;margin-top:8px}
-  .file span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr;text-align:left;flex:1;font-size:.85rem}
-  .file a{padding:7px 12px;font-size:.85rem}
-  footer{text-align:center;color:var(--muted);font-size:.8rem;padding:20px 12px}
-  footer a{color:var(--accent)}
+:root{--night:#10283b;--deep:#0a1b2a;--paper:#f7efda;--gold:#eab54a;--ok:#35b07a;--no:#d9566a;--soft:#a9c0cf}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font-family:Tajawal,sans-serif;color:var(--paper);min-height:100vh;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='%23eab54a' stroke-opacity='.08'><path d='M17 17h30v30H17zM32 11l21 21-21 21-21-21z'/></svg>"),linear-gradient(var(--night),var(--deep)) fixed}
+main{max-width:480px;margin:auto;padding:16px 14px 160px;text-align:center}
+h1{font:700 2.6rem 'Reem Kufi',sans-serif;color:var(--gold);margin:6px 0}
+h3{font-family:'Reem Kufi',sans-serif;color:var(--gold)}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#0006;padding:5px;border-radius:99px;margin:12px 0}
+button,input,select,textarea{font:inherit;border-radius:14px;padding:11px 14px;border:1px solid #ffffff2b;background:#ffffff12;color:var(--paper)}
+select option{background:var(--night)}
+button{cursor:pointer;background:var(--gold);color:var(--deep);border:0;font-weight:700}
+button:disabled{opacity:.5}
+:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
+nav button{background:none;color:var(--soft);border-radius:99px;padding:9px 0}
+nav button.on{background:var(--gold);color:var(--deep)}
+section{display:none}section.on{display:block}
+.row{display:flex;gap:8px;margin:10px 0}.row>*{flex:1;min-width:0}.row>button{flex:0 0 auto}
+#stats{display:grid;grid-template-columns:repeat(3,1fr);color:var(--soft);font-size:.85rem}
+#stats b{display:block;font:700 1.6rem 'Reem Kufi',sans-serif;color:var(--paper)}
+.clue{min-height:58px;margin:9px 0;padding:14px;border-radius:6px 22px;border:1px dashed #eab54a66;color:var(--soft)}
+.clue.open{background:var(--paper);color:var(--deep);border:0;font-weight:700;font-size:1.1rem}
+.clue.new{animation:flip .5s}
+@keyframes flip{from{transform:rotateX(90deg)}}
+.item{display:flex;justify-content:space-between;gap:10px;padding:12px 4px;border-bottom:1px solid #ffffff1c}
+a{color:var(--gold)}textarea{width:100%;min-height:90px;margin-bottom:8px}
+#toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:var(--paper);color:var(--deep);padding:10px 18px;border-radius:99px;display:none;z-index:100000;width:max-content;max-width:92%}
+.bit{position:fixed;top:-10px;width:9px;height:14px;animation:fall 2.4s ease-in forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.bit{display:none}}
 </style>
 </head>
 <body>
-<header>
-  <h1>🎧 مكتبة الأناشيد والفيديوهات</h1>
-  <p>استماع ومشاهدة وتنزيل من أرشيف الإنترنت (Internet Archive)</p>
-</header>
+<div id="toast" role="status"></div>
+<main>
+<h1>تحدي اليوم</h1>
+<div>خمسة تلميحات وجواب واحد. كلما أسرعت زادت نقاطك.</div>
+<nav><button class="on" data-t="play">اللعب</button><button data-t="rank">الترتيب</button><button data-t="grp">أصحابي</button><button data-t="more">حسابي</button></nav>
+<div id="stats">جاري التحميل...</div>
 
-<div class="wrap">
-  <form class="bar" id="form">
-    <input id="q" value="أناشيد" placeholder="ابحث عن نشيد أو منشد أو فيديو…" autocomplete="off">
-    <button type="submit">بحث</button>
-  </form>
-  <div class="tabs">
-    <div class="tab active" data-type="audio">🎵 صوتيات</div>
-    <div class="tab" data-type="movies">🎬 فيديوهات</div>
-  </div>
-  <div id="grid" class="grid"></div>
-  <div id="status" class="status"></div>
-  <div class="more"><button class="btn" id="more" style="display:none">تحميل المزيد</button></div>
-</div>
+<section id="play" class="on">
+<div class="row"><select id="cat" aria-label="القسم"><option>عام</option><option>إسلامي</option><option>جغرافيا</option><option>رياضة</option></select><input type="date" id="day" aria-label="أرشيف الأيام"></div>
+<div id="clues"></div>
+<div class="row" id="form" hidden><input id="guess" placeholder="اكتب تخمينك" autocomplete="off"><button id="send">خمّن</button></div>
+<div id="result"></div>
+</section>
 
-<div class="modal" id="modal">
-  <div class="sheet">
-    <button class="close" id="close">إغلاق ✕</button>
-    <h2 id="mt"></h2>
-    <div class="by" id="mc"></div>
-    <iframe id="player" height="200" allowfullscreen></iframe>
-    <h3 style="margin:16px 0 4px;font-size:1rem">الملفات المتاحة للتنزيل</h3>
-    <div id="files" class="status" style="padding:10px 0">جارٍ التحميل…</div>
-  </div>
-</div>
+<section id="rank"><h3>منافسة الدول اليوم</h3><div id="countries"></div><h3>أفضل اللاعبين</h3><div id="players"></div></section>
 
-<footer>المحتوى مستضاف على <a href="https://archive.org" target="_blank" rel="noopener">archive.org</a> — يُرجى احترام حقوق أصحاب المحتوى.</footer>
+<section id="grp">
+<div class="row"><input id="gname" placeholder="اسم مجموعة جديدة" maxlength="30"><button id="gmake">إنشاء</button></div>
+<div class="row"><input id="gcode" placeholder="رمز الدعوة"><button id="gjoin">انضمام</button></div>
+<div id="groups"></div>
+</section>
 
+<section id="more">
+<div class="row"><input id="name" placeholder="اسمك" maxlength="20"><select id="country" aria-label="بلدك"></select></div>
+<button id="save">حفظ</button>
+<h3>طريقة اللعب</h3><p>كل تخمين خاطئ يفتح تلميحاً جديداً. عندك خمس محاولات. حل لغز اليوم كل يوم حتى تبقى سلسلتك.</p>
+<div id="links"></div>
+<h3>اقترح لغزاً أو ميزة</h3><textarea id="sug" maxlength="500"></textarea><button id="sugbtn">إرسال</button>
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const ROWS = 24;
-let type = "audio", page = 1, query = "أناشيد", loading = false;
-const $ = id => document.getElementById(id);
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const first = v => Array.isArray(v) ? v[0] : v;
-
-async function search(reset) {
-  if (loading) return;
-  loading = true;
-  if (reset) { page = 1; $("grid").innerHTML = ""; }
-  $("status").textContent = "جارٍ البحث…";
-  $("more").style.display = "none";
-  const q = `(${query}) AND mediatype:${type}`;
-  const url = "https://archive.org/advancedsearch.php?q=" + encodeURIComponent(q)
-    + "&fl[]=identifier&fl[]=title&fl[]=creator&sort[]=downloads+desc&output=json"
-    + `&rows=${ROWS}&page=${page}`;
-  try {
-    const r = await fetch(url);
-    const data = await r.json();
-    const docs = data.response.docs || [];
-    docs.forEach(d => {
-      const el = document.createElement("div");
-      el.className = "item";
-      el.innerHTML = `<img loading="lazy" src="https://archive.org/services/img/${encodeURIComponent(d.identifier)}" alt="">
-        <div class="t">${esc(first(d.title) || d.identifier)}</div>
-        <div class="c">${esc(first(d.creator) || "")}</div>`;
-      el.onclick = () => openItem(d);
-      $("grid").appendChild(el);
-    });
-    const total = data.response.numFound;
-    if (!$("grid").children.length) $("status").textContent = "لا توجد نتائج.";
-    else $("status").textContent = "";
-    if (page * ROWS < total) $("more").style.display = "inline-block";
-  } catch (e) {
-    $("status").textContent = "تعذّر الاتصال. تحقق من الإنترنت وحاول مجددًا.";
-  }
-  loading = false;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const today=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Damascus'});
+const regions=new Intl.DisplayNames('ar',{type:'region'});
+let db,me,puzzle,timer;
+function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(timer);timer=setTimeout(()=>e.style.display='none',3000)}
+async function run(q){const {data,error}=await q;if(error){toast('تعذر التنفيذ: '+error.message);throw error}return data}
+const list=(rows,f)=>rows.length?rows.map((r,i)=>`<div class="item"><span>${['🥇','🥈','🥉'][i]||i+1} ${f(r)[0]}</span><b>${f(r)[1]}</b></div>`).join(''):'<p>لا أحد هنا بعد. كن الأول.</p>';
+async function copy(text){
+  if(navigator.share){navigator.share({text}).catch(()=>{});return}
+  try{await navigator.clipboard.writeText(text);toast('تم النسخ')}catch{prompt('انسخ النص',text)}
 }
+$('country').innerHTML='<option value="">بلدك</option>'+'SY IQ EG SA JO LB PS YE DZ MA TN LY SD AE KW QA BH OM MR SO DJ KM TR DE SE US'.split(' ').map(c=>`<option value="${c}">${regions.of(c)}</option>`).join('');
 
-async function openItem(d) {
-  const id = d.identifier;
-  $("mt").textContent = first(d.title) || id;
-  $("mc").textContent = first(d.creator) || "";
-  $("player").height = type === "movies" ? 320 : 200;
-  $("player").src = `https://archive.org/embed/${encodeURIComponent(id)}`;
-  $("files").className = "status";
-  $("files").textContent = "جارٍ التحميل…";
-  $("modal").classList.add("open");
-  try {
-    const m = await (await fetch(`https://archive.org/metadata/${encodeURIComponent(id)}`)).json();
-    const ok = /\.(mp3|ogg|m4a|flac|wav|mp4|mkv|webm|ogv|avi)$/i;
-    const files = (m.files || []).filter(f => f.source !== "metadata" && ok.test(f.name));
-    if (!files.length) { $("files").textContent = "لا توجد ملفات مباشرة. افتح الصفحة على archive.org."; return; }
-    $("files").className = "";
-    $("files").innerHTML = files.map(f => {
-      const link = `https://archive.org/download/${encodeURIComponent(id)}/${f.name.split("/").map(encodeURIComponent).join("/")}`;
-      const mb = f.size ? (f.size / 1048576).toFixed(1) + " MB" : "";
-      return `<div class="file"><span title="${esc(f.name)}">${esc(f.name)}</span><small style="color:var(--muted)">${mb}</small>
-        <a class="btn" href="${link}" target="_blank" rel="noopener" download>تنزيل</a></div>`;
-    }).join("") + `<div style="margin-top:12px"><a class="btn" style="background:var(--card2);color:var(--text)" target="_blank" rel="noopener" href="https://archive.org/details/${encodeURIComponent(id)}">فتح على archive.org</a></div>`;
-  } catch (e) {
-    $("files").textContent = "تعذّر جلب الملفات.";
-  }
+async function stats(){
+  const p=await run(db.from('profiles').select().eq('id',me).single());
+  const y=new Date(Date.parse(today())-864e5).toISOString().slice(0,10);
+  $('stats').innerHTML=`<div><b>${p.last_win>=y?p.streak:0} 🔥</b>السلسلة</div><div><b>${p.points}</b>النقاط</div><div><b>${p.best_streak}${p.best_streak>=30?' 🏆':p.best_streak>=7?' ⭐':''}</b>أفضل سلسلة</div>`;
+  $('name').value=p.name;$('country').value=p.country||'';
 }
-
-function closeModal() { $("modal").classList.remove("open"); $("player").src = "about:blank"; }
-$("close").onclick = closeModal;
-$("modal").onclick = e => { if (e.target.id === "modal") closeModal(); };
-$("form").onsubmit = e => { e.preventDefault(); query = $("q").value.trim() || "أناشيد"; search(true); };
-$("more").onclick = () => { page++; search(false); };
-document.querySelectorAll(".tab").forEach(t => t.onclick = () => {
-  document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
-  t.classList.add("active"); type = t.dataset.type; search(true);
+async function load(){puzzle=await run(db.rpc('get_puzzle',{p_day:$('day').value||today(),p_cat:$('cat').value}));draw()}
+function draw(fresh){
+  const z=puzzle,done=z&&(z.solved||z.attempts>=5);
+  $('form').hidden=!z||done;$('result').innerHTML='';
+  if(!z){$('clues').innerHTML='<p>لا يوجد لغز لهذا اليوم. اختر يوماً أو قسماً آخر.</p>';return}
+  $('clues').innerHTML=[0,1,2,3,4].map(i=>z.clues[i]?`<div class="clue open ${fresh&&i===z.clues.length-1?'new':''}">${esc(z.clues[i])}</div>`:`<div class="clue">🔒 التلميح ${i+1}</div>`).join('');
+  if(!done)return;
+  $('result').innerHTML=`<h3>${z.solved?'أحسنت! حللتها':'انتهت المحاولات'}</h3><p>الجواب: <b>${esc(z.answer)}</b></p><button id="share">شارك نتيجتك</button><p id="next"></p>`;
+  $('share').onclick=()=>copy(`🧩 تحدي اليوم ${z.day} (${z.category})\n${z.solved?'🟥'.repeat(z.attempts-1)+'🟩':'🟥'.repeat(5)}\nتقدر تغلبني؟\n${location.origin+location.pathname}`);
+}
+function party(){for(let i=0;i<60;i++){const b=document.createElement('i');b.className='bit';b.style.cssText=`left:${Math.random()*100}vw;background:${['#eab54a','#35b07a','#f7efda','#d9566a'][i%4]};animation-delay:${Math.random()}s`;document.body.append(b);setTimeout(()=>b.remove(),3600)}}
+async function ranks(){
+  $('countries').innerHTML=list(await run(db.rpc('top_countries')),r=>[regions.of(r.country),r.wins+' فائز']);
+  $('players').innerHTML=list(await run(db.rpc('top_players')),r=>[esc(r.name),r.points]);
+}
+const codes=()=>{try{return JSON.parse(localStorage.getItem('groups'))||[]}catch{return[]}};
+async function join(code){
+  if(!code)return;
+  await run(db.rpc('join_group',{p_code:code}));
+  localStorage.setItem('groups',JSON.stringify([...new Set([...codes(),code])]));
+  await groups();toast('انضممت للمجموعة');
+}
+async function groups(){
+  let h='';
+  for(const c of codes())h+=`<h3>رمز المجموعة ${esc(c)}</h3><button data-invite="${esc(c)}">دعوة الأصحاب</button>`+list(await run(db.rpc('group_board',{p_code:c})),r=>[esc(r.name),`${r.points} | ${r.streak}🔥`]);
+  $('groups').innerHTML=h||'<p>أنشئ مجموعة وأرسل الدعوة لأصحابك.</p>';
+}
+$('groups').onclick=e=>{const c=e.target.dataset.invite;if(c)copy(`تحداني بتحدي اليوم:\n${location.origin+location.pathname}?g=${c}`)};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.t));
+  if(!me)return;
+  if(b.dataset.t==='rank')ranks();
+  if(b.dataset.t==='grp')groups();
 });
-search(true);
+$('send').onclick=async()=>{
+  const g=$('guess').value.trim();if(!g||$('send').disabled)return;
+  $('send').disabled=true;
+  try{
+    puzzle=await run(db.rpc('submit_guess',{p_id:puzzle.id,p_guess:g}));
+    $('guess').value='';draw(!puzzle.solved);
+    if(puzzle.solved)party();else toast('ليس هذا، حاول مرة ثانية');
+    await stats();
+  }finally{$('send').disabled=false}
+};
+$('guess').onkeydown=e=>{if(e.key==='Enter')$('send').click()};
+$('cat').onchange=$('day').onchange=()=>load();
+$('gmake').onclick=async()=>{const n=$('gname').value.trim();if(n.length<2)return toast('اكتب اسماً من حرفين على الأقل');join(await run(db.rpc('create_group',{p_name:n})))};
+$('gjoin').onclick=()=>join($('gcode').value.trim().toLowerCase());
+$('save').onclick=async()=>{
+  const n=$('name').value.trim();if(n.length<2)return toast('الاسم حرفان على الأقل');
+  await run(db.from('profiles').update({name:n,country:$('country').value||null}).eq('id',me));
+  await stats();toast('تم الحفظ');
+};
+$('sugbtn').onclick=async()=>{const t=$('sug').value.trim();if(!t)return;await run(db.from('suggestions').insert({body:t}));$('sug').value='';toast('وصل اقتراحك، شكراً')};
+setInterval(()=>{
+  const n=$('next');if(!n)return;
+  const [h,m,s]=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Damascus'}).split(':').map(Number);
+  const l=86400-(h*3600+m*60+s);
+  n.textContent=`اللغز القادم بعد ${Math.floor(l/3600)} ساعة و ${Math.floor(l%3600/60)} دقيقة`;
+},1000);
+(async()=>{
+  try{
+    db=supabase.createClient('https://vtshfhpjkuhnqiozghkl.supabase.co','sb_publishable_WEYSD7yHIkLtTOTvzXA5yQ_6up4jQ_9');
+    let {data:{session}}=await db.auth.getSession();
+    if(!session)session=(await run(db.auth.signInAnonymously())).session;
+    me=session.user.id;
+    $('day').value=$('day').max=today();
+    await stats();await load();
+    $('links').innerHTML=(await run(db.from('links').select().order('sort'))).filter(l=>/^https?:\/\//.test(l.url)).map(l=>`<p><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.title)}</a></p>`).join('');
+    await join(new URLSearchParams(location.search).get('g'));
+  }catch(e){console.error(e);$('stats').textContent='تعذر الاتصال: '+(e.message||e)}
+})();
 </script>
+
+<!-- BEGIN AADS AD UNIT 2466797 -->
+<div style="position: absolute; z-index: 99999">
+  <input autocomplete="off" type="checkbox" id="aadsstickymxxrngz4" hidden />
+  <div style="padding-top: 0; padding-bottom: auto;">
+    <div style="width:100%;height:auto;position:fixed;text-align:center;font-size:0;bottom:0;left:0;right:0;margin:auto">
+      <label for="aadsstickymxxrngz4" style="top:50%;transform:translateY(-50%);right:24px;position:absolute;border-radius:4px;background:rgba(248,248,249,.7);padding:4px;z-index:99999;cursor:pointer">
+        <svg fill="#000000" height="16px" width="16px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 490"><polygon points="456.851,0 245,212.564 33.149,0 0.708,32.337 212.669,245.004 0.708,457.678 33.149,490 245,277.443 456.851,490 489.292,457.678 277.331,245.004 489.292,32.337"/></svg>
+      </label>
+      <div id="frame" style="width:100%;margin:auto;position:relative;z-index:99998">
+        <div style="width:70%;margin:auto;text-align:left;position:absolute;left:0;right:0;top:-24px">
+          <a style="display:inline-block;font-size:13px;color:#263238;padding:4px 10px;background:#F8F8F9;text-decoration:none;border-radius:4px 4px 0 0" id="frame-link" target="_blank" href="https://aads.com/campaigns/new?source_id=2466797&source_type=ad_unit&partner=2466797">Advertise here</a>
+        </div>
+        <iframe data-aa="2466797" src="https://acceptable.a-ads.com/2466797/?size=Adaptive" style="border:0;padding:0;width:70%;height:auto;overflow:hidden;margin:auto"></iframe>
+      </div>
+    </div>
+    <style>#aadsstickymxxrngz4:checked + div{display:none}</style>
+  </div>
+</div>
+<!-- END AADS AD UNIT 2466797 -->
 </body>
 </html>
